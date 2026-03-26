@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala Itinerary Atlas</title>
+    <meta
+        name="description"
+        content="A mapped travel website for a Kochi to Madurai itinerary with route planning, deep attraction notes, and destination food picks."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    >
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="site-shell">
+        <header class="hero" id="top">
+            <div class="hero-glow hero-glow-left"></div>
+            <div class="hero-glow hero-glow-right"></div>
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">11-22 May road trip | Kochi to Madurai</p>
+                    <h1>Kerala Itinerary Atlas</h1>
+                    <p class="hero-text">
+                        Your document has been turned into a visual travel site: a route-aware planner, a live map of every listed attraction,
+                        city-by-city food picks, and deeper notes on what makes each stop worth your time.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#planner">Open The Planner</a>
+                        <a class="button button-secondary" href="#guides">Jump To City Guides</a>
+                    </div>
+                    <div class="stat-grid" id="heroStats"></div>
+                </div>
+                <aside class="hero-card">
+                    <p class="panel-kicker">Trip Logic</p>
+                    <h2>Low-rush arrival, long-drive buffers, and one focused temple day in Madurai.</h2>
+                    <div class="route-ribbon" id="routeRibbon"></div>
+                    <ul class="trip-rules" id="tripRules"></ul>
+                </aside>
+            </div>
+        </header>
+
+        <main class="main-layout" id="planner">
+            <section class="map-column">
+                <div class="sticky-stack">
+                    <section class="panel section-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="panel-kicker">Interactive Map</p>
+                                <h2>Every attraction from the itinerary</h2>
+                            </div>
+                            <div class="filter-row" id="filterRow"></div>
+                        </div>
+                        <label class="core-toggle" for="coreOnlyToggle">
+                            <input type="checkbox" id="coreOnlyToggle">
+                            Show only the places that are central to the day-by-day plan
+                        </label>
+                        <div id="map" class="map-frame" aria-label="Kerala itinerary map"></div>
+                        <p class="map-note">
+                            Click a marker or a place card to sync the map. Some broad experiences such as lake belts or plantation zones use a representative regional marker.
+                        </p>
+                    </section>
+
+                    <section class="panel detail-panel" id="detailPanel" aria-live="polite"></section>
+                </div>
+            </section>
+
+            <section class="content-column">
+                <section class="panel section-panel">
+                    <p class="panel-kicker">Day By Day</p>
+                    <h2>Timing and pacing from the original itinerary</h2>
+                    <div class="days-grid" id="daysGrid"></div>
+                </section>
+
+                <section class="panel section-panel" id="guides">
+                    <p class="panel-kicker">Destination Guides</p>
+                    <h2>Deep notes for each base, with food picks and mapped attractions</h2>
+                    <div class="destination-guides" id="destinationGuides"></div>
+                </section>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Built from the uploaded itinerary document. Map tiles by OpenStreetMap via Leaflet.</p>
+            <a href="#top">Back to top</a>
+        </footer>
+    </div>
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+    ></script>
+    <script src="./data.js"></script>
+    <script src="./script.js"></script>
+</body>
+</html>
